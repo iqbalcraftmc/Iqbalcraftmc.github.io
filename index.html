@@ -3,702 +3,423 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#5b8731">
-  <meta
-    name="description"
-    content="Kartu Identitas Digital IqbalCraftMC"
-  >
+  <meta name="description" content="Kartu Identitas Digital IqbalCraftMC">
 
   <title>IqbalCraftMC — Kartu Identitas Digital</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
-
       font-family: Arial, sans-serif;
       color: #fff;
-
       padding: 25px 12px;
-
       background:
-        linear-gradient(
-          rgba(0, 0, 0, .12),
-          rgba(0, 0, 0, .12)
-        ),
-        repeating-linear-gradient(
-          0deg,
-          #777 0px,
-          #777 7px,
-          #6b6b6b 7px,
-          #6b6b6b 14px
-        );
+        linear-gradient(rgba(0, 0, 0, .12), rgba(0, 0, 0, .12)),
+        repeating-linear-gradient(0deg, #777 0px, #777 7px, #6b6b6b 7px, #6b6b6b 14px);
     }
 
     body::before {
       content: "";
-
       position: fixed;
       inset: 0;
-
       pointer-events: none;
-
       opacity: .15;
-
       background-image:
-        linear-gradient(
-          45deg,
-          #000 25%,
-          transparent 25%
-        ),
-        linear-gradient(
-          -45deg,
-          #000 25%,
-          transparent 25%
-        ),
-        linear-gradient(
-          45deg,
-          transparent 75%,
-          #000 75%
-        ),
-        linear-gradient(
-          -45deg,
-          transparent 75%,
-          #000 75%
-        );
-
+        linear-gradient(45deg, #000 25%, transparent 25%),
+        linear-gradient(-45deg, #000 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #000 75%),
+        linear-gradient(-45deg, transparent 75%, #000 75%);
       background-size: 8px 8px;
-
-      background-position:
-        0 0,
-        0 4px,
-        4px -4px,
-        -4px 0;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
     }
 
     .card {
       width: 100%;
       max-width: 540px;
-
       margin: auto;
-
-      background:
-        linear-gradient(
-          rgba(48, 48, 48, .97),
-          rgba(30, 30, 30, .97)
-        );
-
+      background: linear-gradient(rgba(48, 48, 48, .97), rgba(30, 30, 30, .97));
       border: 5px solid #222;
-
-      box-shadow:
-        0 0 0 4px #777,
-        0 12px 35px rgba(0, 0, 0, .65);
-
+      box-shadow: 0 0 0 4px #777, 0 12px 35px rgba(0, 0, 0, .65);
       overflow: hidden;
     }
 
     .grass {
       height: 30px;
-
-      background:
-        repeating-linear-gradient(
-          90deg,
-          #6baa35 0px,
-          #6baa35 12px,
-          #75b63c 12px,
-          #75b63c 24px
-        );
-
+      background: repeating-linear-gradient(90deg, #6baa35 0px, #6baa35 12px, #75b63c 12px, #75b63c 24px);
       border-bottom: 7px solid #5b8731;
     }
 
-    .content {
-      padding: 24px 18px 20px;
-    }
+    .content { padding: 24px 18px 20px; }
 
     /* PROFILE */
-
-    .profile {
-      text-align: center;
-    }
+    .profile { text-align: center; }
 
     .profile-img {
       width: 130px;
       height: 130px;
-
       object-fit: cover;
-
       display: block;
-
       margin: 0 auto 16px;
-
       border: 5px solid #111;
-
-      box-shadow:
-        0 0 0 4px #888,
-        0 7px 0 #111;
-
+      box-shadow: 0 0 0 4px #888, 0 7px 0 #111;
       image-rendering: pixelated;
-
       background: #777;
     }
 
     .profile h1 {
       margin: 15px 0 8px;
-
       font-family: "Press Start 2P", monospace;
-
       font-size: 22px;
       line-height: 1.5;
-
       text-shadow: 3px 3px #111;
     }
 
     .username {
       color: #cfcfcf;
-
       font-size: 14px;
-
       margin-bottom: 18px;
     }
 
     /* STATUS MABAR */
-
     .status {
       display: inline-block;
-
       padding: 10px 13px;
-
       margin-bottom: 22px;
-
       background: #1e5e25;
-
       border: 3px solid #111;
-
       box-shadow: 3px 3px 0 #111;
-
       font-family: "Press Start 2P", monospace;
-
       font-size: 10px;
-
       line-height: 1.7;
     }
 
     .status-text {
       display: block;
-
       margin-top: 5px;
-
       font-family: Arial, sans-serif;
-
       font-size: 12px;
-
       color: #ddd;
     }
 
     /* SECTION */
-
     .section-title {
       margin: 25px 0 12px;
-
       padding: 11px;
-
       background: #3b3b3b;
-
       border: 3px solid #171717;
-
       box-shadow: 3px 3px 0 #111;
-
       font-family: "Press Start 2P", monospace;
-
       font-size: 13px;
-
       line-height: 1.7;
     }
 
     /* INFO */
-
     .info-box {
       margin-bottom: 12px;
-
       padding: 14px;
-
       background: #252525;
-
       border: 3px solid #111;
-
       box-shadow: 3px 3px 0 #111;
     }
 
     .info-label {
       margin-bottom: 6px;
-
       color: #aaa;
-
       font-size: 11px;
     }
 
     .info-value {
       font-size: 15px;
-
       font-weight: bold;
-
       word-break: break-word;
     }
 
     /* SERVER */
-
     .server-box {
       margin-bottom: 15px;
-
       padding: 16px;
-
-      background:
-        linear-gradient(
-          #684526,
-          #4b301c
-        );
-
+      background: linear-gradient(#684526, #4b301c);
       border: 4px solid #24160c;
-
       box-shadow: 4px 4px 0 #111;
     }
 
     .server-address {
       margin: 8px 0;
-
       padding: 11px;
-
       background: #171717;
-
       border: 2px solid #000;
-
       font-family: monospace;
-
       font-size: 15px;
-
       font-weight: bold;
-
       text-align: center;
-
       word-break: break-all;
     }
 
     .server-note {
       margin-top: 12px;
-
       color: #ddd;
-
       font-size: 12px;
-
       line-height: 1.6;
     }
 
     /* NAMEMC */
-
     .namemc-box {
       padding: 8px;
-
       background: #171717;
-
       border: 3px solid #111;
-
       box-shadow: 3px 3px 0 #111;
-
       overflow: hidden;
     }
 
     .namemc-box iframe {
       width: 100%;
       height: 90px;
-
       max-width: 100%;
-
       display: block;
-
       margin: auto;
+      border: none;
+    }
 
+    /* VIDEO / TRAILER */
+    .video-box {
+      padding: 8px;
+      background: #171717;
+      border: 3px solid #111;
+      box-shadow: 3px 3px 0 #111;
+      overflow: hidden;
+    }
+
+    .video-box iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
       border: none;
     }
 
     /* DISCORD */
-
     .discord-box {
       padding: 15px;
-
-      background:
-        linear-gradient(
-          #4b4b72,
-          #30304d
-        );
-
+      background: linear-gradient(#4b4b72, #30304d);
       border: 4px solid #17172b;
-
       box-shadow: 4px 4px 0 #111;
     }
 
     .discord-name {
       margin-bottom: 13px;
-
       font-family: "Press Start 2P", monospace;
-
       font-size: 12px;
-
       word-break: break-word;
     }
 
     .discord-link {
       display: block;
-
       margin-bottom: 12px;
-
       padding: 10px;
-
       background: #18182b;
-
       border: 2px solid #080812;
-
       font-family: monospace;
-
       font-size: 13px;
-
       word-break: break-all;
     }
 
     /* ABOUT */
-
     .about {
       padding: 15px;
-
       background: #252525;
-
       border: 3px solid #111;
-
       box-shadow: 3px 3px 0 #111;
-
       font-size: 13px;
-
       line-height: 1.7;
     }
 
     /* ACHIEVEMENTS */
-
     .achievement-grid {
       display: grid;
-
       grid-template-columns: repeat(2, 1fr);
-
       gap: 10px;
     }
 
     .achievement {
       min-height: 85px;
-
       padding: 12px 8px;
-
       background: #292929;
-
       border: 3px solid #111;
-
       box-shadow: 3px 3px 0 #111;
-
       display: flex;
-
       flex-direction: column;
-
       justify-content: center;
-
       align-items: center;
-
       text-align: center;
     }
 
     .achievement-icon {
       margin-bottom: 8px;
-
       font-size: 25px;
     }
 
     .achievement-name {
       font-family: "Press Start 2P", monospace;
-
       font-size: 8px;
-
       line-height: 1.7;
     }
 
     /* BUTTONS */
-
     .buttons {
       display: grid;
-
       gap: 11px;
-
       margin-top: 25px;
     }
 
     button,
     .button-link {
       width: 100%;
-
       padding: 14px 10px;
-
       border: 4px solid #111;
-
       box-shadow: 4px 4px 0 #111;
-
       cursor: pointer;
-
       text-align: center;
-
       text-decoration: none;
-
       color: #fff;
-
       background: #555;
-
       font-family: "Press Start 2P", monospace;
-
       font-size: 10px;
-
       line-height: 1.6;
-
-      transition:
-        transform .08s,
-        box-shadow .08s;
+      transition: transform .08s, box-shadow .08s;
     }
 
     button:hover,
-    .button-link:hover {
-      filter: brightness(1.12);
-    }
+    .button-link:hover { filter: brightness(1.12); }
 
     button:active,
     .button-link:active {
       transform: translate(3px, 3px);
-
       box-shadow: 1px 1px 0 #111;
     }
 
-    .btn-mabar {
-      background: #3d8f36;
-    }
-
-    .btn-discord {
-      background: #55558c;
-    }
-
-    .btn-support {
-      background: #3e7d45;
-    }
-
-    .btn-copy {
-      background: #555;
-    }
-
-    .btn-share {
-      background: #7b5d32;
-    }
+    .btn-mabar { background: #3d8f36; }
+    .btn-discord { background: #55558c; }
+    .btn-support { background: #3e7d45; }
+    .btn-copy { background: #555; }
+    .btn-share { background: #7b5d32; }
 
     /* UPDATED */
-
     .updated {
       margin-top: 20px;
-
       color: #aaa;
-
       font-size: 10px;
-
       text-align: center;
     }
 
     footer {
       margin-top: 22px;
-
       color: #999;
-
       font-size: 10px;
-
       line-height: 1.7;
-
       text-align: center;
     }
 
     /* MODAL */
-
     .modal {
       position: fixed;
-
       inset: 0;
-
       z-index: 1000;
-
       display: none;
-
       align-items: center;
-
       justify-content: center;
-
       padding: 15px;
-
       background: rgba(0, 0, 0, .75);
     }
 
-    .modal.show {
-      display: flex;
-    }
+    .modal.show { display: flex; }
 
     .modal-content {
       position: relative;
-
       width: 100%;
-
       max-width: 500px;
-
       max-height: 90vh;
-
       overflow-y: auto;
-
       padding: 20px;
-
       background: #303030;
-
       border: 5px solid #111;
-
-      box-shadow:
-        0 0 0 4px #777,
-        8px 8px 0 #111;
+      box-shadow: 0 0 0 4px #777, 8px 8px 0 #111;
     }
 
     .modal-title {
       margin: 0 40px 18px 0;
-
       font-family: "Press Start 2P", monospace;
-
       font-size: 13px;
-
       line-height: 1.7;
     }
 
     .close {
       position: absolute;
-
       top: 12px;
       right: 12px;
-
       width: auto;
-
       padding: 7px 10px;
-
       background: #8b2929;
-
       font-size: 10px;
     }
 
     .mabar-section {
       margin-bottom: 12px;
-
       padding: 13px;
-
       background: #222;
-
       border: 3px solid #111;
     }
 
     .mabar-section h3 {
       margin: 0 0 12px;
-
       font-family: "Press Start 2P", monospace;
-
       font-size: 10px;
-
       line-height: 1.7;
     }
 
     .copy-row {
       display: flex;
-
       gap: 7px;
-
       margin: 7px 0;
     }
 
     .copy-row code {
       flex: 1;
-
       min-width: 0;
-
       display: flex;
-
       align-items: center;
-
       padding: 10px;
-
       background: #111;
-
       border: 2px solid #000;
-
       font-family: monospace;
-
       font-size: 12px;
-
       word-break: break-all;
     }
 
     .copy-small {
       width: auto;
-
       min-width: 70px;
-
       padding: 8px;
-
       font-size: 8px;
     }
 
     /* RESPONSIVE */
-
     @media (max-width: 430px) {
-
-      .content {
-        padding: 20px 13px 18px;
-      }
-
-      .profile h1 {
-        font-size: 18px;
-      }
-
-      .achievement-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-title {
-        font-size: 11px;
-      }
-
-      .copy-row {
-        flex-direction: column;
-      }
-
-      .copy-small {
-        width: 100%;
-      }
+      .content { padding: 20px 13px 18px; }
+      .profile h1 { font-size: 18px; }
+      .achievement-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 11px; }
+      .copy-row { flex-direction: column; }
+      .copy-small { width: 100%; }
     }
   </style>
 </head>
@@ -714,35 +435,23 @@
       <!-- =========================
            PROFIL
       ========================== -->
-
       <section class="profile">
 
         <img
           class="profile-img"
           src="./media/profil.png"
           alt="Foto profil IqbalCraftMC"
-          onerror="
-            this.onerror=null;
-            this.src='./media/profil.jpg';
-          "
+          onerror="this.onerror=null; this.src='./media/profil.jpg';"
         >
 
         <h1>IqbalCraftMC</h1>
 
-        <div class="username">
-          @Iqbalcraftmc
-        </div>
+        <div class="username">@Iqbalcraftmc</div>
 
-        <!-- STATUS MABAR
-             Ubah teks di bawah sesuai kebutuhan -->
+        <!-- STATUS MABAR: ubah teks di bawah sesuai kebutuhan -->
         <div class="status">
-
           🔴 Mabar tertutup
-
-          <span class="status-text">
-            tidak bisa diajak mabar!
-          </span>
-
+          <span class="status-text">tidak bisa diajak mabar!</span>
         </div>
 
       </section>
@@ -751,53 +460,28 @@
       <!-- =========================
            DATA MINECRAFT
       ========================== -->
+      <div class="section-title">👤 DATA MINECRAFT</div>
 
-      <div class="section-title">
-        👤 DATA MINECRAFT
+      <div class="info-box">
+        <div class="info-label">Minecraft Java Edition</div>
+        <div class="info-value">Iqbalcraftmc</div>
       </div>
 
       <div class="info-box">
-
-        <div class="info-label">
-          Minecraft Java Edition
-        </div>
-
-        <div class="info-value">
-          Iqbalcraftmc
-        </div>
-
-      </div>
-
-      <div class="info-box">
-
-        <div class="info-label">
-          Minecraft Bedrock Edition
-        </div>
-
-        <div class="info-value">
-          Iqbal khurniadi
-        </div>
-
+        <div class="info-label">Minecraft Bedrock Edition</div>
+        <div class="info-value">Iqbal khurniadi</div>
       </div>
 
 
       <!-- =========================
            SERVER
       ========================== -->
-
-      <div class="section-title">
-        🌐 SERVER MABAR
-      </div>
+      <div class="section-title">🌐 SERVER MABAR</div>
 
       <div class="server-box">
 
-        <div class="server-address">
-          alwination.id
-        </div>
-
-        <div class="server-address">
-          play.alwination.id
-        </div>
+        <div class="server-address">alwination.id</div>
+        <div class="server-address">play.alwination.id</div>
 
         <div class="server-note">
           👥 <strong>Satu server, dua alamat.</strong><br>
@@ -810,13 +494,9 @@
       <!-- =========================
            NAMEMC
       ========================== -->
-
-      <div class="section-title">
-        🔎 NAMEMC
-      </div>
+      <div class="section-title">🔎 NAMEMC</div>
 
       <div class="namemc-box">
-
         <iframe
           src="https://id.namemc.com/server/alwination.id/embed"
           width="728"
@@ -824,37 +504,37 @@
           loading="lazy"
           title="Alwination di NameMC">
         </iframe>
+      </div>
 
-        <iframe 
-          width="936" 
-          height="526"  
-          title="VIVA FANTASY S2: THE MOVIE - Final Trailer (Animasi Minecraft)" 
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-          referrerpolicy="strict-origin-when-cross-origin" 
+
+      <!-- =========================
+           TRAILER (YOUTUBE)
+      ========================== -->
+      <div class="section-title">🎬 TRAILER</div>
+
+      <div class="video-box">
+        <iframe
+          src="https://www.youtube.com/embed/WK_fIA9U050"
+          title="VIVA FANTASY S2: THE MOVIE - Final Trailer (Animasi Minecraft)"
+          loading="lazy"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen>
         </iframe>
-
       </div>
 
 
       <!-- =========================
            DISCORD
       ========================== -->
-
-      <div class="section-title">
-        💬 KONTAK DISCORD
-      </div>
+      <div class="section-title">💬 KONTAK DISCORD</div>
 
       <div class="discord-box">
 
-        <div class="discord-name">
-          @iqbal_craft
-        </div>
+        <div class="discord-name">@iqbal_craft</div>
 
-        <div class="discord-link">
-          discord.gg/2D7xpe4tg7
-        </div>
+        <div class="discord-link">discord.gg/2D7xpe4tg7</div>
 
         <div class="buttons">
 
@@ -881,10 +561,7 @@
       <!-- =========================
            TENTANG IQBALCRAFTMC
       ========================== -->
-
-      <div class="section-title">
-        🧱 TENTANG IQBALCRAFTMC
-      </div>
+      <div class="section-title">🧱 TENTANG IQBALCRAFTMC</div>
 
       <div class="about">
 
@@ -902,75 +579,33 @@
       <!-- =========================
            ACHIEVEMENT
       ========================== -->
-
-      <div class="section-title">
-        🏆 ACHIEVEMENT
-      </div>
+      <div class="section-title">🏆 ACHIEVEMENT</div>
 
       <div class="achievement-grid">
 
         <div class="achievement">
-
-          <div class="achievement-icon">
-            ⛏️
-          </div>
-
-          <div class="achievement-name">
-            JAVA PLAYER
-          </div>
-
+          <div class="achievement-icon">⛏️</div>
+          <div class="achievement-name">JAVA PLAYER</div>
         </div>
 
-
         <div class="achievement">
-
-          <div class="achievement-icon">
-            📱
-          </div>
-
-          <div class="achievement-name">
-            BEDROCK PLAYER
-          </div>
-
+          <div class="achievement-icon">📱</div>
+          <div class="achievement-name">BEDROCK PLAYER</div>
         </div>
 
-
         <div class="achievement">
-
-          <div class="achievement-icon">
-            🌐
-          </div>
-
-          <div class="achievement-name">
-            CROSSPLAY
-          </div>
-
+          <div class="achievement-icon">🌐</div>
+          <div class="achievement-name">CROSSPLAY</div>
         </div>
 
-
         <div class="achievement">
-
-          <div class="achievement-icon">
-            👥
-          </div>
-
-          <div class="achievement-name">
-            MABAR BARENG TEMAN
-          </div>
-
+          <div class="achievement-icon">👥</div>
+          <div class="achievement-name">MABAR BARENG TEMAN</div>
         </div>
 
-
         <div class="achievement">
-
-          <div class="achievement-icon">
-            🎙️
-          </div>
-
-          <div class="achievement-name">
-            VOICE CHAT
-          </div>
-
+          <div class="achievement-icon">🎙️</div>
+          <div class="achievement-name">VOICE CHAT</div>
         </div>
 
       </div>
@@ -979,7 +614,6 @@
       <!-- =========================
            TOMBOL
       ========================== -->
-
       <div class="buttons">
 
         <button
@@ -989,7 +623,6 @@
           🎮 MABAR YUK!
         </button>
 
-
         <a
           class="button-link btn-discord"
           href="https://discord.gg/2D7xpe4tg7"
@@ -997,7 +630,6 @@
           rel="noopener noreferrer">
           💬 GABUNG SERVER DISCORD
         </a>
-
 
         <a
           class="button-link btn-support"
@@ -1007,14 +639,12 @@
           💚 DUKUNG IQBALCRAFTMC
         </a>
 
-
         <button
           class="btn-share"
           type="button"
           onclick="shareCard()">
           📤 BAGIKAN KARTU
         </button>
-
 
         <button
           class="btn-copy"
@@ -1027,20 +657,14 @@
 
 
       <!-- UPDATE -->
-
       <div class="updated">
-
         🕐 Terakhir diperbarui:
         <span id="updatedDate"></span>
-
       </div>
 
-
       <footer>
-
         ⛏️ IqbalCraftMC<br>
         Kartu Identitas Digital Minecraft
-
       </footer>
 
     </div>
@@ -1051,7 +675,6 @@
   <!-- =========================
        MODAL MABAR
   ========================== -->
-
   <div
     id="mabarModal"
     class="modal"
@@ -1066,172 +689,70 @@
         ✕
       </button>
 
-
-      <h2 class="modal-title">
-        🎮 DATA MABAR
-      </h2>
-
+      <h2 class="modal-title">🎮 DATA MABAR</h2>
 
       <!-- JAVA -->
-
       <div class="mabar-section">
 
-        <h3>
-          ☕ JAVA EDITION
-        </h3>
-
+        <h3>☕ JAVA EDITION</h3>
 
         <div class="copy-row">
-
-          <code>
-            Iqbalcraftmc
-          </code>
-
-          <button
-            class="copy-small"
-            type="button"
-            onclick="copyText('Iqbalcraftmc')">
-            SALIN
-          </button>
-
+          <code>Iqbalcraftmc</code>
+          <button class="copy-small" type="button" onclick="copyText('Iqbalcraftmc')">SALIN</button>
         </div>
 
-
         <div class="copy-row">
-
-          <code>
-            alwination.id
-          </code>
-
-          <button
-            class="copy-small"
-            type="button"
-            onclick="copyText('alwination.id')">
-            SALIN
-          </button>
-
+          <code>alwination.id</code>
+          <button class="copy-small" type="button" onclick="copyText('alwination.id')">SALIN</button>
         </div>
 
-
         <div class="copy-row">
-
-          <code>
-            play.alwination.id
-          </code>
-
-          <button
-            class="copy-small"
-            type="button"
-            onclick="copyText('play.alwination.id')">
-            SALIN
-          </button>
-
+          <code>play.alwination.id</code>
+          <button class="copy-small" type="button" onclick="copyText('play.alwination.id')">SALIN</button>
         </div>
 
       </div>
-
 
       <!-- BEDROCK -->
-
       <div class="mabar-section">
 
-        <h3>
-          📱 BEDROCK EDITION
-        </h3>
-
+        <h3>📱 BEDROCK EDITION</h3>
 
         <div class="copy-row">
-
-          <code>
-            Iqbal khurniadi
-          </code>
-
-          <button
-            class="copy-small"
-            type="button"
-            onclick="copyText('Iqbal khurniadi')">
-            SALIN
-          </button>
-
+          <code>Iqbal khurniadi</code>
+          <button class="copy-small" type="button" onclick="copyText('Iqbal khurniadi')">SALIN</button>
         </div>
 
-
         <div class="copy-row">
-
-          <code>
-            alwination.id
-          </code>
-
-          <button
-            class="copy-small"
-            type="button"
-            onclick="copyText('alwination.id')">
-            SALIN
-          </button>
-
+          <code>alwination.id</code>
+          <button class="copy-small" type="button" onclick="copyText('alwination.id')">SALIN</button>
         </div>
 
-
         <div class="copy-row">
-
-          <code>
-            play.alwination.id
-          </code>
-
-          <button
-            class="copy-small"
-            type="button"
-            onclick="copyText('play.alwination.id')">
-            SALIN
-          </button>
-
+          <code>play.alwination.id</code>
+          <button class="copy-small" type="button" onclick="copyText('play.alwination.id')">SALIN</button>
         </div>
 
       </div>
-
 
       <!-- DISCORD -->
-
       <div class="mabar-section">
 
-        <h3>
-          💬 DISCORD
-        </h3>
-
+        <h3>💬 DISCORD</h3>
 
         <div class="copy-row">
-
-          <code>
-            @iqbal_craft
-          </code>
-
-          <button
-            class="copy-small"
-            type="button"
-            onclick="copyText('@iqbal_craft')">
-            SALIN
-          </button>
-
+          <code>@iqbal_craft</code>
+          <button class="copy-small" type="button" onclick="copyText('@iqbal_craft')">SALIN</button>
         </div>
 
       </div>
 
-
       <!-- PETUNJUK -->
-
       <div class="mabar-section">
 
-        <strong>
-          📌 CARA BERGABUNG
-        </strong>
+        <strong>📌 CARA BERGABUNG</strong>
 
-        <p
-          style="
-            line-height:1.7;
-            font-size:13px;
-            color:#ccc;
-          "
-        >
+        <p style="line-height:1.7; font-size:13px; color:#ccc;">
           Silakan buka Minecraft Launcher atau Minecraft Bedrock
           yang ada di perangkat Anda, lalu masukkan username dan
           alamat server di atas.
@@ -1251,17 +772,11 @@
     ====================================== */
 
     const JAVA_USERNAME = "Iqbalcraftmc";
-
     const BEDROCK_USERNAME = "Iqbal khurniadi";
-
     const SERVER = "alwination.id";
-
     const SERVER_ALTERNATIVE = "play.alwination.id";
-
     const DISCORD_USERNAME = "@iqbal_craft";
-
-    const DISCORD_SERVER =
-      "https://discord.gg/2D7xpe4tg7";
+    const DISCORD_SERVER = "https://discord.gg/2D7xpe4tg7";
 
 
     /* =====================================
@@ -1269,63 +784,32 @@
     ====================================== */
 
     function openModal(id) {
-
-      document
-        .getElementById(id)
-        .classList
-        .add("show");
-
+      document.getElementById(id).classList.add("show");
       document.body.style.overflow = "hidden";
     }
 
-
     function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
 
-      document
-        .getElementById(id)
-        .classList
-        .remove("show");
-
-      if (
-        !document.querySelector(".modal.show")
-      ) {
-
+      if (!document.querySelector(".modal.show")) {
         document.body.style.overflow = "";
-
       }
     }
-
 
     function outsideClose(event, id) {
-
       if (event.target.id === id) {
-
         closeModal(id);
-
       }
     }
 
-
-    document.addEventListener(
-      "keydown",
-      function(event) {
-
-        if (event.key === "Escape") {
-
-          document
-            .querySelectorAll(".modal.show")
-            .forEach(function(modal) {
-
-              modal.classList.remove("show");
-
-            });
-
-          document.body.style.overflow = "";
-
-        }
-
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal.show").forEach(function (modal) {
+          modal.classList.remove("show");
+        });
+        document.body.style.overflow = "";
       }
-    );
+    });
 
 
     /* =====================================
@@ -1333,44 +817,24 @@
     ====================================== */
 
     async function copyText(text) {
-
       try {
-
-        await navigator
-          .clipboard
-          .writeText(text);
-
+        await navigator.clipboard.writeText(text);
         showToast("✅ Berhasil disalin!");
-
       } catch (error) {
-
         fallbackCopy(text);
-
       }
     }
 
-
     function fallbackCopy(text) {
-
-      const textarea =
-        document.createElement("textarea");
-
+      const textarea = document.createElement("textarea");
       textarea.value = text;
-
       textarea.style.position = "fixed";
-
       textarea.style.opacity = "0";
-
       document.body.appendChild(textarea);
-
       textarea.select();
-
       document.execCommand("copy");
-
       textarea.remove();
-
       showToast("✅ Berhasil disalin!");
-
     }
 
 
@@ -1379,7 +843,6 @@
     ====================================== */
 
     function copyAllData() {
-
       const data =
 `IqbalCraftMC
 
@@ -1392,7 +855,6 @@ Alternatif: ${SERVER_ALTERNATIVE}
 Discord: ${DISCORD_USERNAME}`;
 
       copyText(data);
-
     }
 
 
@@ -1401,73 +863,33 @@ Discord: ${DISCORD_USERNAME}`;
     ====================================== */
 
     async function shareCard() {
-
       const shareData = {
-
-        title:
-          "IqbalCraftMC — Kartu Identitas Digital",
-
+        title: "IqbalCraftMC — Kartu Identitas Digital",
         text:
           "Kartu Identitas Digital IqbalCraftMC\n\n" +
-          "Minecraft Java: " +
-          JAVA_USERNAME +
-          "\n" +
-
-          "Minecraft Bedrock: " +
-          BEDROCK_USERNAME +
-          "\n\n" +
-
-          "Server: " +
-          SERVER +
-          "\n" +
-
-          "Alternatif: " +
-          SERVER_ALTERNATIVE +
-          "\n\n" +
-
-          "Discord: " +
-          DISCORD_USERNAME,
-
+          "Minecraft Java: " + JAVA_USERNAME + "\n" +
+          "Minecraft Bedrock: " + BEDROCK_USERNAME + "\n\n" +
+          "Server: " + SERVER + "\n" +
+          "Alternatif: " + SERVER_ALTERNATIVE + "\n\n" +
+          "Discord: " + DISCORD_USERNAME,
         url: window.location.href
-
       };
 
-
       if (navigator.share) {
-
         try {
-
-          await navigator.share(
-            shareData
-          );
-
+          await navigator.share(shareData);
         } catch (error) {
-
-          if (
-            error.name !== "AbortError"
-          ) {
-
+          if (error.name !== "AbortError") {
             copyCardLink();
-
           }
-
         }
-
       } else {
-
         copyCardLink();
-
       }
-
     }
 
-
     function copyCardLink() {
-
-      copyText(
-        window.location.href
-      );
-
+      copyText(window.location.href);
     }
 
 
@@ -1476,23 +898,15 @@ Discord: ${DISCORD_USERNAME}`;
     ====================================== */
 
     function updateDate() {
-
       const now = new Date();
 
-      const date =
-        now.toLocaleDateString(
-          "id-ID",
-          {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-          }
-        );
+      const date = now.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
 
-      document
-        .getElementById("updatedDate")
-        .textContent = date;
-
+      document.getElementById("updatedDate").textContent = date;
     }
 
     updateDate();
@@ -1503,81 +917,39 @@ Discord: ${DISCORD_USERNAME}`;
     ====================================== */
 
     function showToast(message) {
-
-      const oldToast =
-        document.getElementById("toast");
+      const oldToast = document.getElementById("toast");
 
       if (oldToast) {
-
         oldToast.remove();
-
       }
 
-
-      const toast =
-        document.createElement("div");
-
+      const toast = document.createElement("div");
       toast.id = "toast";
-
       toast.textContent = message;
 
+      Object.assign(toast.style, {
+        position: "fixed",
+        left: "50%",
+        bottom: "25px",
+        transform: "translateX(-50%)",
+        zIndex: "9999",
+        background: "#111",
+        color: "#fff",
+        border: "3px solid #777",
+        boxShadow: "4px 4px 0 #000",
+        padding: "12px 16px",
+        fontFamily: "Arial, sans-serif",
+        fontWeight: "bold",
+        fontSize: "13px",
+        maxWidth: "90%",
+        textAlign: "center"
+      });
 
-      Object.assign(
-        toast.style,
-        {
+      document.body.appendChild(toast);
 
-          position: "fixed",
-
-          left: "50%",
-
-          bottom: "25px",
-
-          transform:
-            "translateX(-50%)",
-
-          zIndex: "9999",
-
-          background: "#111",
-
-          color: "#fff",
-
-          border: "3px solid #777",
-
-          boxShadow:
-            "4px 4px 0 #000",
-
-          padding:
-            "12px 16px",
-
-          fontFamily:
-            "Arial, sans-serif",
-
-          fontWeight: "bold",
-
-          fontSize: "13px",
-
-          maxWidth: "90%",
-
-          textAlign: "center"
-
-        }
-      );
-
-
-      document.body.appendChild(
-        toast
-      );
-
-
-      setTimeout(
-        function() {
-
-          toast.remove();
-
-        },
-        1800
-      );
-
+      setTimeout(function () {
+        toast.remove();
+      }, 1800);
     }
 
   </script>
